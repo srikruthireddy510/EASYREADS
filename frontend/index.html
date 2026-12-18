@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EASYREADS | AI Study Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>📚 EASYREADS</h2>
+    <p class="tagline">Read Smarter. Learn Better.</p>
+    <nav>
+      <button data-page="dashboard" class="nav-btn active">🏠 Dashboard</button>
+      <button data-page="upload" class="nav-btn">📂 Upload Material</button>
+      <button data-page="summary" class="nav-btn">📖 AI Summary</button>
+      <button data-page="flashcards" class="nav-btn">🗂 Flashcards</button>
+      <button data-page="quiz" class="nav-btn">📝 Practice Quiz</button>
+      <button data-page="tutor" class="nav-btn">🤖 AI Tutor</button>
+      <button data-page="library" class="nav-btn">📚 My Library</button>
+      <button data-page="progress" class="nav-btn">📊 My Progress</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>Your personal AI-powered learning companion.</p>
+      </div>
+      <span class="user-pill">Student workspace</span>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <p class="eyebrow">WELCOME TO YOUR STUDY SPACE</p>
+        <h2>Make every study session count.</h2>
+        <p>Upload your notes and let EASYREADS turn them into summaries, flashcards and quizzes.</p>
+        <button class="primary" data-go="upload">Start learning</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Documents</span><strong id="documentsCount">0</strong></article>
+        <article class="stat-card"><span>Quiz attempts</span><strong id="quizCount">0</strong></article>
+        <article class="stat-card"><span>Learning points</span><strong id="pointsCount">0</strong></article>
+        <article class="stat-card"><span>Study streak</span><strong id="streakCount">0 days</strong></article>
+      </div>
+      <article class="panel">
+        <h3>Recent activity</h3>
+        <div id="recentActivity" class="muted">Your learning activity will appear here.</div>
+      </article>
+    </section>
+
+    <section id="upload" class="page">
+      <article class="panel">
+        <p class="eyebrow">YOUR STUDY MATERIAL</p>
+        <h2>Upload a document</h2>
+        <p class="muted">Choose a text-based PDF or TXT file, or paste your notes below. Scanned PDFs need OCR, which is not included in this first version.</p>
+        <label class="field-label" for="fileInput">Choose PDF or TXT file</label>
+        <input id="fileInput" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+        <p id="fileStatus" class="status" aria-live="polite">No file selected.</p>
+        <label class="field-label" for="documentTitle">Document name</label>
+        <input id="documentTitle" type="text" placeholder="e.g. Biology Chapter 1">
+        <label class="field-label" for="notes">Study material</label>
+        <textarea id="notes" rows="10" placeholder="Your extracted text will appear here. You can also paste notes directly."></textarea>
+        <button id="analyzeBtn" class="primary">Generate study resources</button>
+        <p id="analyzeStatus" class="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section id="summary" class="page">
+      <article class="panel">
+        <p class="eyebrow">UNDERSTAND THE BIG IDEAS</p>
+        <h2>AI Summary</h2>
+        <div id="summaryContent" class="result-content muted">Analyze study material to create a summary.</div>
+        <h3>Important topics</h3>
+        <ul id="topicsList" class="topic-list"></ul>
+      </article>
+    </section>
+
+    <section id="flashcards" class="page">
+      <article class="panel">
+        <p class="eyebrow">ACTIVE RECALL</p>
+        <h2>Smart flashcards</h2>
+        <p class="muted">Select a card to reveal its answer.</p>
+        <div id="flashcardContent" class="muted">Analyze study material to generate flashcards.</div>
+        <div class="button-row">
+          <button id="previousCard" class="secondary">Previous</button>
+          <span id="cardCounter" class="muted">0 / 0</span>
+          <button id="nextCard" class="secondary">Next</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="quiz" class="page">
+      <article class="panel">
+        <p class="eyebrow">CHECK YOUR KNOWLEDGE</p>
+        <h2>Practice quiz</h2>
+        <p class="muted">Generate a multiple-choice quiz from your current study material.</p>
+        <button id="generateQuizBtn" class="primary">Generate quiz</button>
+        <div id="quizContent"></div>
+      </article>
+    </section>
+
+    <section id="tutor" class="page">
+      <article class="panel">
+        <p class="eyebrow">ASK QUESTIONS</p>
+        <h2>Your AI study tutor</h2>
+        <p class="muted">Ask questions about the material currently loaded in the editor.</p>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Ask a question about your notes..." maxlength="1000" required>
+          <button class="primary" type="submit">Send</button>
+        </form>
+      </article>
+    </section>
+
+    <section id="library" class="page">
+      <article class="panel">
+        <p class="eyebrow">YOUR SAVED MATERIAL</p>
+        <h2>My study library</h2>
+        <div id="libraryContent" class="muted">No documents saved yet.</div>
+      </article>
+    </section>
+
+    <section id="progress" class="page">
+      <article class="panel">
+        <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+        <h2>Progress dashboard</h2>
+        <div class="progress-grid">
+          <div><span>Quiz attempts</span><strong id="attempts">0</strong></div>
+          <div><span>Correct answers</span><strong id="correctAnswers">0</strong></div>
+          <div><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+          <div><span>Learning points</span><strong id="totalPoints">0</strong></div>
+          <div><span>Current streak</span><strong id="streak">0 days</strong></div>
+        </div>
+        <h3>Recent quiz results</h3>
+        <div id="quizHistory" class="muted">No quiz attempts yet.</div>
+        <button id="resetProgressBtn" class="danger">Reset progress</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
